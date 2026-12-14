@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Precision Living Studio</title>
+  <meta name="description" content="Precision Living Studio designs calm, precise homes — interiors composed with material, light, and proportion." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #f4f0ea; --surface: #fbf9f6; --ink: #1c1915; --muted: #6e675f;
+      --line: #e4ddd3; --bronze: #8a5a3b; --olive: #3f4a3c;
+      --display: "Cormorant Garamond", "Times New Roman", serif;
+      --sans: "Outfit", system-ui, sans-serif;
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
+    a { color: inherit; } img { display: block; max-width: 100%; }
+    button, .btn { cursor: pointer; font-family: inherit; }
+    .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bronze); margin: 0; }
+    h1, h2, h3, .display { font-family: var(--display); font-weight: 500; }
+    h1 { font-size: clamp(2.6rem, 6vw, 4.4rem); line-height: 1.05; margin: 1rem 0 0; }
+    .muted { color: var(--muted); }
+    header { position: sticky; top: 0; z-index: 40; background: rgba(244,240,234,.92); backdrop-filter: blur(12px); border-bottom: 1px solid var(--line); }
+    .bar { display: flex; align-items: center; justify-content: space-between; padding: 1rem 0; }
+    .logo { font-family: var(--display); font-size: 1.7rem; text-decoration: none; }
+    .logo small { display: block; font-family: var(--sans); font-size: 0.62rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--muted); }
+    nav.desk { display: none; gap: 2rem; }
+    nav.desk a { text-decoration: none; font-size: 0.92rem; }
+    nav.desk a.active, nav.desk a:hover { color: var(--bronze); }
+    .phone { display: none; text-decoration: none; font-size: 0.92rem; }
+    .menu-btn { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); background: var(--surface); }
+    .mobile { display: none; border-top: 1px solid var(--line); background: var(--surface); padding: 0.5rem 1.25rem 1rem; }
+    .mobile.open { display: block; }
+    .mobile a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
+    .page { display: none; } .page.on { display: block; }
+    .hero { display: grid; gap: 2.5rem; align-items: end; padding: 3rem 0 4rem; }
+    .lead { max-width: 28rem; font-size: 1.15rem; }
+    .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
+    .btn { display: inline-flex; align-items: center; min-height: 2.75rem; padding: 0 1.25rem; text-decoration: none; font-size: 0.9rem; border: 0; }
+    .btn-ink { background: var(--ink); color: var(--bg); }
+    .btn-ghost { background: var(--surface); color: var(--ink); border: 1px solid var(--line); }
+    .btn-bronze { background: var(--bronze); color: var(--bg); }
+    figure { margin: 0; }
+    .steps { display: grid; border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); background: var(--surface); }
+    .step { padding: 2.5rem 1.5rem; border-bottom: 1px solid var(--line); }
+    .step p:first-child { color: var(--bronze); letter-spacing: 0.2em; font-size: 0.75rem; margin: 0; }
+    .step h2 { font-size: 2rem; margin: 0.6rem 0; }
+    .section { padding: 4rem 0; }
+    .head { display: flex; align-items: end; justify-content: space-between; gap: 1rem; }
+    .cards { display: grid; gap: 2rem; margin-top: 2rem; }
+    .cards a { text-decoration: none; }
+    .olive { background: var(--olive); color: var(--bg); }
+    .olive p { color: rgba(244,240,234,.78); }
+    footer { background: var(--ink); color: var(--bg); }
+    .foot { display: grid; gap: 2rem; padding: 3.5rem 0; }
+    footer a { color: rgba(244,240,234,.85); text-decoration: none; }
+    .fine { border-top: 1px solid rgba(244,240,234,.15); text-align: center; font-size: 0.75rem; color: rgba(244,240,234,.5); padding: 1rem; }
+    .split, .contact { display: grid; gap: 3rem; padding: 3.5rem 0; }
+    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 2rem; }
+    .stats dt { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
+    .stats dd { margin: 0.25rem 0 0; font-family: var(--display); font-size: 1.5rem; }
+    .svc { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--line); }
+    .svc li { display: grid; gap: 0.6rem; padding: 2rem 0; border-bottom: 1px solid var(--line); }
+    .svc .n { color: var(--bronze); letter-spacing: 0.2em; font-size: 0.75rem; }
+    .svc ul { list-style: none; margin: 0; padding: 0; }
+    .svc ul li { border: 0; border-bottom: 1px solid var(--line); padding: 0.5rem 0; font-size: 0.92rem; }
+    .banner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; background: var(--surface); padding: 2rem 1.5rem; margin-top: 3rem; }
+    .filters { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 2rem; }
+    .filters button { min-height: 2.75rem; padding: 0 1rem; border: 1px solid var(--line); background: var(--surface); }
+    .filters button.on { background: var(--ink); color: var(--bg); border-color: var(--ink); }
+    .grid2 { display: grid; gap: 2.5rem; margin-top: 2.5rem; }
+    form, .thanks { border: 1px solid var(--line); background: var(--surface); padding: 1.5rem; }
+    label { display: block; font-size: 0.9rem; color: var(--muted); margin-bottom: 1rem; }
+    input, select, textarea { width: 100%; margin-top: 0.35rem; border: 1px solid var(--line); background: var(--bg); color: var(--ink); padding: 0.75rem; font: inherit; }
+    .note { font-size: 0.75rem; color: var(--muted); }
+    .warn { font-weight: 600; padding-bottom: 3rem; }
+    @media (min-width: 800px) {
+      nav.desk, .phone { display: flex; }
+      .menu-btn, .mobile { display: none !important; }
+      .hero, .split, .contact, .grid2 { grid-template-columns: 1fr 1fr; }
+      .hero { padding-top: 5rem; }
+      .steps, .cards, .olive-grid { grid-template-columns: repeat(3, 1fr); }
+      .step { border-bottom: 0; border-right: 1px solid var(--line); }
+      .svc li { grid-template-columns: 1fr 5fr 6fr; gap: 2rem; }
+      .foot { grid-template-columns: 1.2fr 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap bar">
+      <a class="logo" href="#home" data-go="home">Precision Living<small>Studio · Dhaka</small></a>
+      <nav class="desk">
+        <a href="#home" data-go="home">Home</a>
+        <a href="#about" data-go="about">About</a>
+        <a href="#services" data-go="services">Services</a>
+        <a href="#gallery" data-go="gallery">Gallery</a>
+        <a href="#contact" data-go="contact">Contact</a>
+      </nav>
+      <a class="phone" href="tel:+8801754890136">01754 890136</a>
+      <button class="menu-btn" type="button" id="menuBtn">Menu</button>
+    </div>
+    <div class="mobile" id="mobile">
+      <a href="#home" data-go="home">Home</a>
+      <a href="#about" data-go="about">About</a>
+      <a href="#services" data-go="services">Services</a>
+      <a href="#gallery" data-go="gallery">Gallery</a>
+      <a href="#contact" data-go="contact">Contact</a>
+      <a href="tel:+8801754890136">01754 890136</a>
+    </div>
+  </header>
+  <main>
+    <section class="page on" id="home">
+      <div class="wrap hero">
+        <div>
+          <p class="kicker">Home interiors · Dhaka</p>
+          <h1>Rooms with nothing to prove.</h1>
+          <p class="lead muted">Precision Living Studio designs houses that feel settled: honest materials, careful proportion, and light left to do its work.</p>
+          <div class="row">
+            <a class="btn btn-ink" href="#contact" data-go="contact">Book a conversation →</a>
+            <a class="btn btn-ghost" href="#gallery" data-go="gallery">View the work</a>
+          </div>
+        </div>
+        <figure>
+          <img src="https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80" alt="A calm living room" />
+          <p class="muted" style="display:flex;justify-content:space-between;font-size:.75rem;letter-spacing:.18em;text-transform:uppercase"><span>Linen Room</span><span>Gulshan</span></p>
+        </figure>
+      </div>
+      <div class="steps">
+        <div class="step"><p>01</p><h2>Listen</h2><p class="muted">We start with how you live — mornings, guests, storage, the light you already have.</p></div>
+        <div class="step"><p>02</p><h2>Edit</h2><p class="muted">A short palette. Fewer finishes. Every piece has to earn the floor it stands on.</p></div>
+        <div class="step"><p>03</p><h2>Install</h2><p class="muted">Joinery, furniture, and objects placed so the house feels finished, not decorated.</p></div>
+      </div>
+      <div class="wrap section">
+        <div class="head"><h2 class="display" style="font-size:clamp(2rem,4vw,3rem);margin:0">Selected rooms</h2><a href="#gallery" data-go="gallery" style="color:var(--bronze);text-decoration:none">All projects</a></div>
+        <div class="cards" id="featured"></div>
+      </div>
+      <div class="olive"><div class="wrap section">
+        <h2 class="display" style="font-size:clamp(2rem,4vw,3rem);margin:0">How we work</h2>
+        <div class="cards olive-grid" id="work"></div>
+        <a class="btn btn-ghost" href="#services" data-go="services" style="margin-top:2rem;color:var(--bg);border-color:rgba(244,240,234,.3);background:transparent">All services</a>
+      </div></div>
+    </section>
+    <section class="page" id="about">
+      <article class="wrap split">
+        <img src="https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1200&q=80" alt="A reading room with oak shelves" style="width:100%;aspect-ratio:3/4;object-fit:cover" />
+        <div>
+          <p class="kicker">About the studio</p>
+          <h1>A studio for houses that should feel quieter than they look.</h1>
+          <p>Precision Living Studio is a home interior practice in Dhaka. We design for families who want their rooms to last — not a trend, a photograph, or a showroom.</p>
+          <p class="muted">The work starts with proportion. Where the sofa sits relative to the window. How much stone a kitchen can carry before it feels cold. Which woods stay honest in this climate. We edit hard, then specify carefully.</p>
+          <p class="muted">Clients come to us for whole homes and for single rooms that need to be finished properly: kitchens, bedrooms, baths, and the entry that sets the tone. We stay through install.</p>
+          <dl class="stats"><div><dt>Focus</dt><dd>Residential</dd></div><div><dt>City</dt><dd>Dhaka</dd></div><div><dt>Approach</dt><dd>By appointment</dd></div></dl>
+          <a class="btn btn-ink" href="#contact" data-go="contact" style="margin-top:2rem">Start a project</a>
+        </div>
+      </article>
+    </section>
+    <section class="page" id="services">
+      <div class="wrap" style="padding:3.5rem 0">
+        <p class="kicker">Services</p>
+        <h1>Six ways we shape a home.</h1>
+        <p class="muted" style="max-width:36rem">Most projects begin with a whole-home composition. Rooms can also be commissioned on their own.</p>
+        <ul class="svc" id="servicesList"></ul>
+        <div class="banner"><p class="display" style="font-size:1.7rem;margin:0">Tell us which rooms need attention.</p><a class="btn btn-bronze" href="#contact" data-go="contact">Request a proposal</a></div>
+      </div>
+    </section>
+    <section class="page" id="gallery">
+      <div class="wrap" style="padding:3.5rem 0 4rem">
+        <p class="kicker">Gallery</p>
+        <h1>Rooms we stand behind.</h1>
+        <p class="muted" style="max-width:36rem">Studies in the studio’s language: linen, oak, limestone, and brass. Each room is a direction we design toward for clients in Dhaka.</p>
+        <div class="filters" id="filters"></div>
+        <div class="grid2" id="galleryGrid"></div>
+      </div>
+    </section>
+    <section class="page" id="contact">
+      <div class="wrap contact">
+        <div>
+          <p class="kicker">Contact</p>
+          <h1>Tell us about the house.</h1>
+          <p class="muted">A short note is enough. We reply with a time to talk through the rooms, the timeline, and whether we are the right studio.</p>
+          <a href="tel:+8801754890136" class="display" style="display:block;font-size:2.4rem;text-decoration:none;margin-top:2rem">01754 890136</a>
+          <p class="muted">Call or WhatsApp · Dhaka, by appointment</p>
+        </div>
+        <form id="form">
+          <label>Name<input name="name" required /></label>
+          <label>Phone<input name="phone" type="tel" required placeholder="01…" /></label>
+          <label>Which rooms<select name="rooms"><option>Whole home</option><option>Kitchen &amp; dining</option><option>Bedrooms &amp; baths</option><option>A single room</option></select></label>
+          <label>A few lines<textarea name="note" required rows="4" placeholder="Where the house is, and what feels unfinished."></textarea></label>
+          <button class="btn btn-ink" type="submit" style="width:100%">Send to the studio</button>
+          <p class="note">This note stays in your browser. Nothing is sent.</p>
+        </form>
+        <div class="thanks" id="thanks" hidden>
+          <p class="display" style="font-size:2rem;margin:0">Received.</p>
+          <p class="muted">Thank you. We will call you on the number you left, or you can reach the studio at 01754 890136.</p>
+          <button class="btn btn-ghost" type="button" id="again" style="margin-top:1rem">Send another note</button>
+        </div>
+      </div>
+      <p class="wrap warn">This website was made for educational and learning purposes, not for business. It is completely fake. No company exists.</p>
+    </section>
+  </main>
+  <footer>
+    <div class="wrap foot">
+      <div><p class="display" style="font-size:2rem;margin:0">Precision Living Studio</p><p style="color:rgba(244,240,234,.7)">Homes composed with restraint. Material, light, and proportion — nothing extra.</p></div>
+      <div><p class="kicker" style="color:rgba(244,240,234,.5)">Visit</p><p><a href="#home" data-go="home">Home</a></p><p><a href="#about" data-go="about">About</a></p><p><a href="#services" data-go="services">Services</a></p><p><a href="#gallery" data-go="gallery">Gallery</a></p><p><a href="#contact" data-go="contact">Contact</a></p></div>
+      <div><p class="kicker" style="color:rgba(244,240,234,.5)">Studio</p><a href="tel:+8801754890136">01754 890136</a><p style="color:rgba(244,240,234,.7)">Dhaka · by appointment</p></div>
+    </div>
+    <div class="fine">© <span id="year"></span> Precision Living Studio</div>
+  </footer>
+  <script>
+    const projects = [
+      ["Linen Room","Living","Gulshan","A low seating line, limestone walls, and one olive tree. The room is meant to feel unhurried.","https://images.unsplash.com/photo-1618221195710-dd6b41faaea6?auto=format&fit=crop&w=1600&q=80"],
+      ["Marble Island","Kitchen","Banani","Pale oak cabinetry, a honed stone island, and brass hardware kept to a thin line.","https://images.unsplash.com/photo-1600489000022-c2086d79f9d4?auto=format&fit=crop&w=1600&q=80"],
+      ["Quiet Bedroom","Sleep","Dhanmondi","Limewash, walnut, and linen. Nothing competes with the light from the east window.","https://images.unsplash.com/photo-1616594039964-ae9021a400a0?auto=format&fit=crop&w=1600&q=80"],
+      ["Long Table","Dining","Baridhara","A single oak table, smoked-glass light, and chairs upholstered in a muted olive.","https://images.unsplash.com/photo-1617806118233-18e1de247200?auto=format&fit=crop&w=1600&q=80"],
+      ["Stone Bath","Bath","Uttara","Limestone, a freestanding tub, and a brass tap. The room is treated like a small spa.","https://images.unsplash.com/photo-1600566752355-35792bedcfea?auto=format&fit=crop&w=1600&q=80"],
+      ["Reading Wall","Library","Bashundhara","Floor-to-ceiling oak shelves and one chair. A room for evenings, not display.","https://images.unsplash.com/photo-1617104678098-de229db51175?auto=format&fit=crop&w=1600&q=80"],
+      ["Day Desk","Study","Gulshan","A pale desk against plaster, with daylight doing most of the work.","https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&w=1600&q=80"],
+      ["First Impression","Entry","Banani","A console, one vessel, and stone underfoot. The house begins quietly.","https://images.unsplash.com/photo-1600210492493-0946911123ea?auto=format&fit=crop&w=1600&q=80"]
+    ];
+    const services = [
+      ["Whole-home composition","A single plan for every room: plan, palette, lighting, and furniture so the house reads as one place.",["Measured survey notes","Concept boards","Room-by-room layouts","Finish schedule"]],
+      ["Kitchen & dining","Cabinetry, stone, and the table that the house gathers around. We design for cooking and for conversation.",["Cabinet elevations","Stone & metal samples","Lighting plan","Appliance coordination"]],
+      ["Private rooms","Bedrooms, dressing, and baths designed for rest. Materials stay quiet; storage does the work.",["Joinery layouts","Textile palette","Bath fittings","Wardrobe interiors"]],
+      ["Material library","A short list of finishes that age well — plaster, timber, stone, linen, and metal — edited for your light.",["Sample kit","Supplier shortlist","Durability notes","Color relationships"]],
+      ["Light & proportion","Where the daylight falls, and how evening light takes over. Layers of ambient, task, and accent.",["Daylight study","Fixture schedule","Switch logic","Dimming notes"]],
+      ["Styling & furnishing","The last ten percent: furniture, art, and objects placed so the rooms feel lived-in, not staged.",["Furniture plan","Art direction","Soft furnishings","Install day"]]
+    ];
+    document.getElementById("year").textContent = new Date().getFullYear();
+    document.getElementById("featured").innerHTML = projects.slice(0,3).map((p) => `<a href="#gallery" data-go="gallery"><img src="${p[4]}" alt="${p[0]}" style="aspect-ratio:4/5;object-fit:cover;width:100%" /><h3 class="display">${p[0]}</h3><p class="muted">${p[1]} · ${p[2]}</p></a>`).join("");
+    document.getElementById("work").innerHTML = services.slice(0,3).map((s) => `<div><h3 class="display" style="font-size:1.6rem">${s[0]}</h3><p>${s[1]}</p></div>`).join("");
+    document.getElementById("servicesList").innerHTML = services.map((s,i) => `<li><p class="n">${String(i+1).padStart(2,"0")}</p><div><h2 class="display" style="font-size:1.8rem;margin:0">${s[0]}</h2><p class="muted">${s[1]}</p></div><ul>${s[2].map((item) => `<li>${item}</li>`).join("")}</ul></li>`).join("");
+    const rooms = ["All", ...new Set(projects.map((p) => p[1]))];
+    let filter = "All";
+    const filtersEl = document.getElementById("filters");
+    const grid = document.getElementById("galleryGrid");
+    function drawGallery() {
+      filtersEl.innerHTML = rooms.map((r) => `<button type="button" class="${r===filter?"on":""}" data-room="${r}">${r}</button>`).join("");
+      const shown = filter === "All" ? projects : projects.filter((p) => p[1] === filter);
+      grid.innerHTML = shown.map((p) => `<figure><img src="${p[4]}" alt="${p[0]}" style="aspect-ratio:4/3;object-fit:cover;width:100%" /><p class="display" style="font-size:1.7rem;margin:.6rem 0 0">${p[0]} <span class="muted" style="font-family:var(--sans);font-size:.75rem;letter-spacing:.16em;text-transform:uppercase">${p[2]}</span></p><p class="muted">${p[3]}</p></figure>`).join("");
+    }
+    filtersEl.addEventListener("click", (e) => { const b = e.target.closest("[data-room]"); if (!b) return; filter = b.dataset.room; drawGallery(); });
+    drawGallery();
+    function show(id) {
+      document.querySelectorAll(".page").forEach((p) => p.classList.toggle("on", p.id === id));
+      document.querySelectorAll("nav.desk a").forEach((a) => a.classList.toggle("active", a.dataset.go === id));
+      document.getElementById("mobile").classList.remove("open");
+      window.scrollTo(0, 0);
+      history.replaceState(null, "", "#" + id);
+    }
+    document.body.addEventListener("click", (e) => { const go = e.target.closest("[data-go]"); if (!go) return; e.preventDefault(); show(go.dataset.go); });
+    document.getElementById("menuBtn").addEventListener("click", () => document.getElementById("mobile").classList.toggle("open"));
+    const start = (location.hash || "#home").slice(1);
+    if (document.getElementById(start)) show(start);
+    const form = document.getElementById("form");
+    const thanks = document.getElementById("thanks");
+    form.addEventListener("submit", (e) => { e.preventDefault(); form.hidden = true; thanks.hidden = false; });
+    document.getElementById("again").addEventListener("click", () => { form.reset(); form.hidden = false; thanks.hidden = true; });
+  </script>
+</body>
+</html>
