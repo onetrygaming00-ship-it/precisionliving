@@ -5,20 +5,27 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Precision Living Studio</title>
   <meta name="description" content="Precision Living Studio designs calm, precise homes — interiors composed with material, light, and proportion." />
+  <meta name="theme-color" content="#f4f0ea" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;1,500&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet" />
   <style>
     :root {
-      --bg: #f4f0ea; --surface: #fbf9f6; --ink: #1c1915; --muted: #6e675f;
-      --line: #e4ddd3; --bronze: #8a5a3b; --olive: #3f4a3c;
+      --bg: #f4f0ea;
+      --surface: #fbf9f6;
+      --ink: #1c1915;
+      --muted: #6e675f;
+      --line: #e4ddd3;
+      --bronze: #8a5a3b;
+      --olive: #3f4a3c;
       --display: "Cormorant Garamond", "Times New Roman", serif;
       --sans: "Outfit", system-ui, sans-serif;
     }
     * { box-sizing: border-box; }
     html { scroll-behavior: smooth; }
     body { margin: 0; background: var(--bg); color: var(--ink); font-family: var(--sans); line-height: 1.55; }
-    a { color: inherit; } img { display: block; max-width: 100%; }
+    a { color: inherit; }
+    img { display: block; max-width: 100%; }
     button, .btn { cursor: pointer; font-family: inherit; }
     .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
     .kicker { font-size: 0.75rem; letter-spacing: 0.28em; text-transform: uppercase; color: var(--bronze); margin: 0; }
@@ -32,12 +39,12 @@
     nav.desk { display: none; gap: 2rem; }
     nav.desk a { text-decoration: none; font-size: 0.92rem; }
     nav.desk a.active, nav.desk a:hover { color: var(--bronze); }
-    .phone { display: none; text-decoration: none; font-size: 0.92rem; }
     .menu-btn { width: 2.75rem; height: 2.75rem; border: 1px solid var(--line); background: var(--surface); }
     .mobile { display: none; border-top: 1px solid var(--line); background: var(--surface); padding: 0.5rem 1.25rem 1rem; }
     .mobile.open { display: block; }
     .mobile a { display: block; padding: 0.85rem 0; border-bottom: 1px solid var(--line); text-decoration: none; }
-    .page { display: none; } .page.on { display: block; }
+    .page { display: none; }
+    .page.on { display: block; }
     .hero { display: grid; gap: 2.5rem; align-items: end; padding: 3rem 0 4rem; }
     .lead { max-width: 28rem; font-size: 1.15rem; }
     .row { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; }
@@ -61,7 +68,7 @@
     footer a { color: rgba(244,240,234,.85); text-decoration: none; }
     .fine { border-top: 1px solid rgba(244,240,234,.15); text-align: center; font-size: 0.75rem; color: rgba(244,240,234,.5); padding: 1rem; }
     .split, .contact { display: grid; gap: 3rem; padding: 3.5rem 0; }
-    .stats { display: grid; grid-template-columns: repeat(3,1fr); gap: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 2rem; }
+    .stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; border-top: 1px solid var(--line); margin-top: 2.5rem; padding-top: 2rem; }
     .stats dt { font-size: 0.72rem; letter-spacing: 0.18em; text-transform: uppercase; color: var(--muted); }
     .stats dd { margin: 0.25rem 0 0; font-family: var(--display); font-size: 1.5rem; }
     .svc { list-style: none; margin: 3rem 0 0; padding: 0; border-top: 1px solid var(--line); }
@@ -80,12 +87,13 @@
     .note { font-size: 0.75rem; color: var(--muted); }
     .warn { font-weight: 600; padding-bottom: 3rem; }
     @media (min-width: 800px) {
-      nav.desk, .phone { display: flex; }
+      nav.desk { display: flex; }
       .menu-btn, .mobile { display: none !important; }
-      .hero, .split, .contact, .grid2 { grid-template-columns: 1fr 1fr; }
+      .hero, .grid2, .contact { grid-template-columns: 1fr 1fr; }
       .hero { padding-top: 5rem; }
       .steps, .cards, .olive-grid { grid-template-columns: repeat(3, 1fr); }
       .step { border-bottom: 0; border-right: 1px solid var(--line); }
+      .split { grid-template-columns: 5fr 7fr; }
       .svc li { grid-template-columns: 1fr 5fr 6fr; gap: 2rem; }
       .foot { grid-template-columns: 1.2fr 1fr 1fr; }
     }
@@ -102,7 +110,6 @@
         <a href="#gallery" data-go="gallery">Gallery</a>
         <a href="#contact" data-go="contact">Contact</a>
       </nav>
-      <a class="phone" href="tel:+8801754890136">01754 890136</a>
       <button class="menu-btn" type="button" id="menuBtn">Menu</button>
     </div>
     <div class="mobile" id="mobile">
@@ -111,7 +118,6 @@
       <a href="#services" data-go="services">Services</a>
       <a href="#gallery" data-go="gallery">Gallery</a>
       <a href="#contact" data-go="contact">Contact</a>
-      <a href="tel:+8801754890136">01754 890136</a>
     </div>
   </header>
   <main>
@@ -184,20 +190,19 @@
           <p class="kicker">Contact</p>
           <h1>Tell us about the house.</h1>
           <p class="muted">A short note is enough. We reply with a time to talk through the rooms, the timeline, and whether we are the right studio.</p>
-          <a href="tel:+8801754890136" class="display" style="display:block;font-size:2.4rem;text-decoration:none;margin-top:2rem">01754 890136</a>
-          <p class="muted">Call or WhatsApp · Dhaka, by appointment</p>
+          <p class="muted">Dhaka · by appointment</p>
         </div>
         <form id="form">
           <label>Name<input name="name" required /></label>
           <label>Phone<input name="phone" type="tel" required placeholder="01…" /></label>
-          <label>Which rooms<select name="rooms"><option>Whole home</option><option>Kitchen &amp; dining</option><option>Bedrooms &amp; baths</option><option>A single room</option></select></label>
+          <label>Which rooms<select name="rooms"><option>Whole home</option><option>Kitchen & dining</option><option>Bedrooms & baths</option><option>A single room</option></select></label>
           <label>A few lines<textarea name="note" required rows="4" placeholder="Where the house is, and what feels unfinished."></textarea></label>
           <button class="btn btn-ink" type="submit" style="width:100%">Send to the studio</button>
           <p class="note">This note stays in your browser. Nothing is sent.</p>
         </form>
         <div class="thanks" id="thanks" hidden>
           <p class="display" style="font-size:2rem;margin:0">Received.</p>
-          <p class="muted">Thank you. We will call you on the number you left, or you can reach the studio at 01754 890136.</p>
+          <p class="muted">Thank you. We will be in touch using the details you left.</p>
           <button class="btn btn-ghost" type="button" id="again" style="margin-top:1rem">Send another note</button>
         </div>
       </div>
@@ -208,7 +213,7 @@
     <div class="wrap foot">
       <div><p class="display" style="font-size:2rem;margin:0">Precision Living Studio</p><p style="color:rgba(244,240,234,.7)">Homes composed with restraint. Material, light, and proportion — nothing extra.</p></div>
       <div><p class="kicker" style="color:rgba(244,240,234,.5)">Visit</p><p><a href="#home" data-go="home">Home</a></p><p><a href="#about" data-go="about">About</a></p><p><a href="#services" data-go="services">Services</a></p><p><a href="#gallery" data-go="gallery">Gallery</a></p><p><a href="#contact" data-go="contact">Contact</a></p></div>
-      <div><p class="kicker" style="color:rgba(244,240,234,.5)">Studio</p><a href="tel:+8801754890136">01754 890136</a><p style="color:rgba(244,240,234,.7)">Dhaka · by appointment</p></div>
+      <div><p class="kicker" style="color:rgba(244,240,234,.5)">Studio</p><p style="color:rgba(244,240,234,.7)">Dhaka · by appointment</p></div>
     </div>
     <div class="fine">© <span id="year"></span> Precision Living Studio</div>
   </footer>
